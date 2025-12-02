@@ -71,7 +71,7 @@
         <springdoc.version>1.7.0</springdoc.version>
 
         <!-- 对象存储 -->
-        <minio.version>8.5.7</minio.version>
+        <minio.version>8.6.0</minio.version>
 
         <!-- 定时任务 -->
         <xxl-job.version>2.4.0</xxl-job.version>
