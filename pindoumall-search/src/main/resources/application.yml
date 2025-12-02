@@ -1,0 +1,25 @@
+﻿server:
+  port: 8087
+spring:
+  application:
+    name: pindoumall-search
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pindoumall_search?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123456
+  redis:
+    host: localhost
+    port: 6379
+    password: redis123456
+  elasticsearch:
+    rest:
+      uris: http://localhost:9200
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

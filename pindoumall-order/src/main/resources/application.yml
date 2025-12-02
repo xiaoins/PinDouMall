@@ -1,0 +1,22 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: pindoumall-order
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  datasource:
+    url: jdbc:mysql://localhost:3306/pindoumall_order?useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123456
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+seata:
+  enabled: true
+  application-id: pindoumall-order
+  tx-service-group: pindoumall-order-group

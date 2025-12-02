@@ -1,0 +1,13 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: pindoumall-cart
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  redis:
+    host: localhost
+    port: 6379
+    password: redis123456

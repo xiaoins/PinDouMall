@@ -1,0 +1,80 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: pindoumall-payment
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pindoumall_payment?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123456
+  redis:
+    host: localhost
+    port: 6379
+    password: redis123456
+  kafka:
+    bootstrap-servers: localhost:9092
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 支付宝配置
+alipay:
+  # 应用ID（必填）
+  # 获取方式: 登录支付宝开放平台 https://open.alipay.com/ -> 控制台 -> 应用列表
+  app-id: YOUR_APP_ID
+  
+  # 应用私钥（必填）
+  # 生成方式: 使用支付宝提供的密钥生成工具生成RSA2(SHA256)密钥对
+  # 注意: 请妥善保管私钥，不要泄露
+  private-key: YOUR_PRIVATE_KEY
+  
+  # 支付宝公钥（必填）
+  # 获取方式: 在支付宝开放平台上传应用公钥后，会返回支付宝公钥
+  # 注意: 这里填写的是支付宝公钥，不是应用公钥
+  alipay-public-key: YOUR_ALIPAY_PUBLIC_KEY
+  
+  # 支付成功后的异步回调地址（必填）
+  # 支付宝服务器主动通知商户服务器的地址，必须是公网可访问的地址
+  # 示例: http://yourdomain.com/payment/alipay/callback
+  # 本地开发可以使用内网穿透工具（如：ngrok, frp）暴露本地服务
+  notify-url: http://yourdomain.com/payment/alipay/callback
+  
+  # 支付成功后的同步回调地址（可选）
+  # 用户支付成功后浏览器跳转的页面地址
+  # 示例: http://yourdomain.com/payment/success
+  return-url: http://yourdomain.com/payment/success
+  
+  # 是否启用沙箱环境（开发测试时设为true，生产环境设为false）
+  sandbox: true
+  
+  # 支付超时时间（可选，默认15分钟）
+  # 格式: 90m (90分钟), 1h (1小时), 1d (1天)
+  timeout: 15m
+  
+  # 签名方式（默认RSA2，推荐使用）
+  sign-type: RSA2
+  
+  # 字符编码（默认UTF-8）
+  charset: UTF-8
+  
+  # 返回数据格式（默认json）
+  format: json
+  
+  # 产品代码（根据支付场景选择）
+  # FAST_INSTANT_TRADE_PAY: 即时到账 (PC网站支付)
+  # QUICK_MSECURITY_PAY: 无线快捷支付 (手机网站支付)
+  # QUICK_WAP_WAY: 手机网站支付
+  product-code: FAST_INSTANT_TRADE_PAY
+
+# SpringDoc OpenAPI 配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

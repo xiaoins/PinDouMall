@@ -1,0 +1,138 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pindoumall-gateway
+  
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos
+        namespace: public
+      config:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos
+        file-extension: yml
+        namespace: public
+    
+    gateway:
+      discovery:
+        locator:
+          enabled: true  # 开启服务发现
+          lower-case-service-id: true  # 服务名小写
+      
+      # 路由配置
+      routes:
+        # 用户服务路由
+        - id: user-service
+          uri: lb://pindoumall-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        
+        # 商品服务路由
+        - id: product-service
+          uri: lb://pindoumall-product
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+        
+        # 订单服务路由
+        - id: order-service
+          uri: lb://pindoumall-order
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+        
+        # 购物车服务路由
+        - id: cart-service
+          uri: lb://pindoumall-cart
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - StripPrefix=1
+        
+        # 支付服务路由
+        - id: payment-service
+          uri: lb://pindoumall-payment
+          predicates:
+            - Path=/api/payment/**
+          filters:
+            - StripPrefix=1
+        
+        # 营销服务路由
+        - id: promotion-service
+          uri: lb://pindoumall-promotion
+          predicates:
+            - Path=/api/promotion/**
+          filters:
+            - StripPrefix=1
+        
+        # 积分服务路由
+        - id: points-service
+          uri: lb://pindoumall-points
+          predicates:
+            - Path=/api/points/**
+          filters:
+            - StripPrefix=1
+      
+      # 全局CORS配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: false
+            max-age: 3600
+
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: redis123456
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+# Sentinel配置
+spring.cloud.sentinel:
+  transport:
+    dashboard: localhost:8858  # Sentinel控制台地址
+    port: 8719
+  eager: true  # 取消控制台懒加载
+
+# 日志配置
+logging:
+  level:
+    com.pindoumall.gateway: INFO
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+
+# Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always

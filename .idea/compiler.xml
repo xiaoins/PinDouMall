@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="pindoumall-points" />
+        <module name="pindoumall-gateway" />
+        <module name="pindoumall-payment" />
+        <module name="pindoumall-cart" />
+        <module name="pindoumall-statistics" />
+        <module name="pindoumall-logistics" />
+        <module name="pindoumall-order" />
+        <module name="pindoumall-message" />
+        <module name="pindoumall-review" />
+        <module name="pindoumall-common" />
+        <module name="pindoumall-promotion" />
+        <module name="pindoumall-search" />
+        <module name="pindoumall-user" />
+        <module name="pindoumall-product" />
+        <module name="pindoumall-merchant" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>
