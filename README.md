@@ -90,20 +90,22 @@ PinDou Mall(拼豆商城)是一个功能完善、架构先进的微服务电商�
 
 | 服务名称 | 端口 | 描述 | 状态 |
 |---------|------|------|------|
-| pindoumall-gateway | 8080 | API网关服务 | ✅ 已创建 |
-| pindoumall-user | 8081 | 用户服务 | ✅ 已创建 |
-| pindoumall-product | 8082 | 商品服务 | ✅ 已创建 |
-| pindoumall-order | 8083 | 订单服务 | ✅ 已创建 |
-| pindoumall-payment | 8084 | 支付服务 | ✅ 已创建 |
-| pindoumall-promotion | 8085 | 营销服务 | ✅ 已创建 |
-| pindoumall-points | 8086 | 积分服务 | ✅ 已创建 |
-| pindoumall-search | 8087 | 搜索服务 | ✅ 已创建 |
-| pindoumall-cart | 8088 | 购物车服务 | ✅ 已创建 |
-| pindoumall-review | 8089 | 评价服务 | ✅ 已创建 |
-| pindoumall-logistics | 8090 | 物流服务 | ✅ 已创建 |
-| pindoumall-message | 8091 | 消息服务 | ✅ 已创建 |
-| pindoumall-merchant | 8092 | 商家服务 | ✅ 已创建 |
-| pindoumall-statistics | 8093 | 统计服务 | ✅ 已创建 |
+| pindoumall-gateway | 8080 | API网关服务 | ✅ 已完成 |
+| pindoumall-user | 8081 | 用户服务 | ✅ 已完成 |
+| pindoumall-product | 8082 | 商品服务 | ✅ 已完成 |
+| pindoumall-order | 8083 | 订单服务 | ✅ 已完成 |
+| pindoumall-payment | 8084 | 支付服务 | ✅ 已完成 |
+| pindoumall-promotion | 8085 | 营销服务 | ✅ 已完成 |
+| pindoumall-points | 8086 | 积分服务 | ✅ 已完成 |
+| pindoumall-search | 8087 | 搜索服务 | ✅ 已完成 |
+| pindoumall-cart | 8088 | 购物车服务 | ✅ 已完成 |
+| pindoumall-review | 8089 | 评价服务 | ✅ 已完成 |
+| pindoumall-logistics | 8090 | 物流服务 | ✅ 已完成 |
+| pindoumall-message | 8091 | 消息服务 | ✅ 已完成 |
+| pindoumall-merchant | 8092 | 商家服务 | ✅ 已完成 |
+| pindoumall-statistics | 8093 | 统计服务 | ✅ 已完成 |
+
+> 所有微服务已包含完整的 Entity、Mapper、Service、Controller、DTO、VO 代码
 
 ---
 
@@ -127,6 +129,15 @@ cd PinDouMall
 
 #### 2. 启动基础设施(Docker Compose)
 
+**方式一：双击脚本（推荐）**
+```bash
+# 进入 scripts/docker 目录，双击运行
+start-dev.bat          # 开发模式：只启动基础设施
+# 或
+deploy-all.bat         # 生产模式：打包+部署全部微服务
+```
+
+**方式二：手动命令**
 ```bash
 cd scripts/docker
 docker-compose up -d
@@ -261,6 +272,7 @@ mvn spring-boot:run
 - [设计文档](.qoder/quests/requirement-document-development.md)
 - [项目开发完成总结](docs/项目开发完成总结.md) ⭐
 - [模块补全说明](docs/模块补全说明.md)
+- [后端API接口文档](docs/后端API接口文档.md) 🔥
 
 ### API接口文档
 - [API接口文档 - 用户端](docs/API接口文档-用户端.md)
@@ -464,3 +476,56 @@ chore: 构建工具或辅助工具变动
 Made with ❤️ by PinDou Mall Team
 
 </div>
+
+---
+
+## 🐳 Docker 部署
+
+### 快速部署脚本
+
+```bash
+cd scripts/docker
+
+# 开发模式：只启动基础设施，在 IDEA 中运行微服务
+start-dev.bat
+
+# 生产模式：一键打包 + 构建镜像 + 启动全部
+deploy-all.bat
+
+# 停止所有服务
+stop-all.bat
+```
+
+### Docker 文件结构
+
+```
+scripts/docker/
+├── docker-compose.yml      # 完整配置（基础设施 + 14个微服务）
+├── start-dev.bat           # 开发模式启动脚本
+├── deploy-all.bat          # 生产模式部署脚本
+└── stop-all.bat            # 停止所有服务
+
+各微服务模块/
+├── Dockerfile              # Docker 镜像构建文件
+└── src/main/resources/
+    └── application-docker.yml  # Docker 环境配置
+```
+
+### 服务端口一览
+
+| 服务类型 | 端口 | 说明 |
+|---------|------|------|
+| API 网关 | 8080 | 统一入口 |
+| 用户服务 | 8081 | 认证登录 |
+| 商品服务 | 8082 | 商品管理 |
+| 订单服务 | 8083 | 订单流程 |
+| 支付服务 | 8084 | 支付对接 |
+| 营销服务 | 8085 | 拼团/优惠券 |
+| 积分服务 | 8086 | 豆币系统 |
+| 搜索服务 | 8087 | ES搜索 |
+| 购物车 | 8088 | 购物车 |
+| 评价服务 | 8089 | 商品评价 |
+| 物流服务 | 8090 | 物流跟踪 |
+| 消息服务 | 8091 | 站内信/推送 |
+| 商家服务 | 8092 | 商家入驻 |
+| 统计服务 | 8093 | 数据报表 |

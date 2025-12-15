@@ -1,6 +1,6 @@
 package com.pindoumall.user.controller;
 
-import com.pindoumall.common.result.Result;
+import com.pindoumall.common.response.Result;
 import com.pindoumall.user.dto.UserLoginDTO;
 import com.pindoumall.user.dto.UserRegisterDTO;
 import com.pindoumall.user.entity.User;
@@ -41,11 +41,11 @@ public class UserController {
 
         // 简单的手机号格式验证
         if (!mobile.matches("^1[3-9]\\d{9}$")) {
-            return Result.error("手机号格式不正确");
+            return Result.fail("手机号格式不正确");
         }
 
         userService.sendSmsCode(mobile);
-        return Result.success("验证码发送成功，5分钟内有效");
+        return Result.success("验证码发送成功，5分钟内有效", null);
     }
 
     /**
@@ -60,10 +60,10 @@ public class UserController {
             User user = userService.register(registerDTO);
             // 不返回密码
             user.setPassword(null);
-            return Result.success(user, "注册成功");
+            return Result.success("注册成功", user);
         } catch (Exception e) {
             log.error("用户注册失败", e);
-            return Result.error(e.getMessage());
+            return Result.fail(e.getMessage());
         }
     }
 
@@ -77,10 +77,10 @@ public class UserController {
 
         try {
             UserLoginVO loginVO = userService.login(loginDTO);
-            return Result.success(loginVO, "登录成功");
+            return Result.success("登录成功", loginVO);
         } catch (Exception e) {
             log.error("用户登录失败", e);
-            return Result.error(e.getMessage());
+            return Result.fail(e.getMessage());
         }
     }
 
@@ -96,7 +96,7 @@ public class UserController {
 
         User user = userService.getUserById(userId);
         if (user == null) {
-            return Result.error("用户不存在");
+            return Result.fail("用户不存在");
         }
 
         // 不返回密码
@@ -113,7 +113,7 @@ public class UserController {
             @Parameter(description = "用户名", required = true)
             @RequestParam String username) {
         boolean exists = userService.existsByUsername(username);
-        return Result.success(exists, exists ? "用户名已存在" : "用户名可用");
+        return Result.success(exists ? "用户名已存在" : "用户名可用", exists);
     }
 
     /**
@@ -125,7 +125,7 @@ public class UserController {
             @Parameter(description = "手机号", required = true)
             @RequestParam String mobile) {
         boolean exists = userService.existsByMobile(mobile);
-        return Result.success(exists, exists ? "手机号已注册" : "手机号可用");
+        return Result.success(exists ? "手机号已注册" : "手机号可用", exists);
     }
 
     /**
@@ -149,9 +149,9 @@ public class UserController {
 
         boolean success = userService.updateUser(user);
         if (success) {
-            return Result.success("更新成功");
+            return Result.success("更新成功", null);
         } else {
-            return Result.error("更新失败");
+            return Result.fail("更新失败");
         }
     }
 }

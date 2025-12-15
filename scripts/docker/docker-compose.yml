@@ -139,6 +139,301 @@ services:
     networks:
       - pindoumall-network
 
+  # ==================== 微服务模块 ====================
+  # 使用说明:
+  # 1. 先启动基础设施: docker-compose up -d mysql redis nacos kafka elasticsearch
+  # 2. 等待基础设施就绪后, 使用 Maven 打包: mvn clean package -DskipTests
+  # 3. 构建并启动微服务: docker-compose up -d --build
+  
+  # API 网关服务
+  gateway:
+    build:
+      context: ../../pindoumall-gateway
+      dockerfile: Dockerfile
+    container_name: pindoumall-gateway
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+    depends_on:
+      - nacos
+      - redis
+    networks:
+      - pindoumall-network
+
+  # 用户服务
+  user-service:
+    build:
+      context: ../../pindoumall-user
+      dockerfile: Dockerfile
+    container_name: pindoumall-user
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 商品服务
+  product-service:
+    build:
+      context: ../../pindoumall-product
+      dockerfile: Dockerfile
+    container_name: pindoumall-product
+    restart: always
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 订单服务
+  order-service:
+    build:
+      context: ../../pindoumall-order
+      dockerfile: Dockerfile
+    container_name: pindoumall-order
+    restart: always
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+      - kafka
+    networks:
+      - pindoumall-network
+
+  # 支付服务
+  payment-service:
+    build:
+      context: ../../pindoumall-payment
+      dockerfile: Dockerfile
+    container_name: pindoumall-payment
+    restart: always
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+      - kafka
+    networks:
+      - pindoumall-network
+
+  # 营销服务
+  promotion-service:
+    build:
+      context: ../../pindoumall-promotion
+      dockerfile: Dockerfile
+    container_name: pindoumall-promotion
+    restart: always
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 积分服务
+  points-service:
+    build:
+      context: ../../pindoumall-points
+      dockerfile: Dockerfile
+    container_name: pindoumall-points
+    restart: always
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 搜索服务
+  search-service:
+    build:
+      context: ../../pindoumall-search
+      dockerfile: Dockerfile
+    container_name: pindoumall-search
+    restart: always
+    ports:
+      - "8087:8087"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      ELASTICSEARCH_HOST: elasticsearch
+      MYSQL_HOST: mysql
+    depends_on:
+      - mysql
+      - nacos
+      - elasticsearch
+    networks:
+      - pindoumall-network
+
+  # 购物车服务
+  cart-service:
+    build:
+      context: ../../pindoumall-cart
+      dockerfile: Dockerfile
+    container_name: pindoumall-cart
+    restart: always
+    ports:
+      - "8088:8088"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 评价服务
+  review-service:
+    build:
+      context: ../../pindoumall-review
+      dockerfile: Dockerfile
+    container_name: pindoumall-review
+    restart: always
+    ports:
+      - "8089:8089"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+    depends_on:
+      - mysql
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 物流服务
+  logistics-service:
+    build:
+      context: ../../pindoumall-logistics
+      dockerfile: Dockerfile
+    container_name: pindoumall-logistics
+    restart: always
+    ports:
+      - "8090:8090"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+    depends_on:
+      - mysql
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 消息服务
+  message-service:
+    build:
+      context: ../../pindoumall-message
+      dockerfile: Dockerfile
+    container_name: pindoumall-message
+    restart: always
+    ports:
+      - "8091:8091"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      - mysql
+      - redis
+      - nacos
+      - kafka
+    networks:
+      - pindoumall-network
+
+  # 商家服务
+  merchant-service:
+    build:
+      context: ../../pindoumall-merchant
+      dockerfile: Dockerfile
+    container_name: pindoumall-merchant
+    restart: always
+    ports:
+      - "8092:8092"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+    depends_on:
+      - mysql
+      - nacos
+    networks:
+      - pindoumall-network
+
+  # 统计服务
+  statistics-service:
+    build:
+      context: ../../pindoumall-statistics
+      dockerfile: Dockerfile
+    container_name: pindoumall-statistics
+    restart: always
+    ports:
+      - "8093:8093"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      NACOS_SERVER_ADDR: nacos:8848
+      MYSQL_HOST: mysql
+    depends_on:
+      - mysql
+      - nacos
+    networks:
+      - pindoumall-network
+
 networks:
   pindoumall-network:
     driver: bridge
