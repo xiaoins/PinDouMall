@@ -1,0 +1,18 @@
+# Docker 环境配置
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:nacos:8848}
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:nacos:8848}
+  
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:3306/pindoumall_promotion?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+  
+  redis:
+    host: ${REDIS_HOST:redis}
+
+logging:
+  level:
+    com.pindoumall: INFO
