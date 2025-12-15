@@ -74,7 +74,7 @@
         <minio.version>8.5.7</minio.version>
 
         <!-- 定时任务 -->
-        <xxl-job.version>2.4.0</xxl-job.version>
+        <xxl-job.version>3.2.0</xxl-job.version>
 
         <!-- 监控追踪 -->
         <micrometer.version>1.10.13</micrometer.version>
